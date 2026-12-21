@@ -92,9 +92,9 @@
   "CodePathMac": "plugin/index.js",
   "Description": "Переключение входа монитора (USB-C, DisplayPort, HDMI) по DDC/CI с кнопок StreamDock. Windows и macOS",
   "Version": "1.0.0",
-  "URL": "https://github.com/anomalyco/opencode",
+  "URL": "https://github.com/gravity-ds/mirabox-monitor-input",
   "OS": [
-    { "Platform": "mac", "MinimumVersion": "11.0" },
+    { "Platform": "mac", "MinimumVersion": "14.0" },
     { "Platform": "windows", "MinimumVersion": "10" }
   ],
   "Software": { "MinimumVersion": "3.10.188.226" },
