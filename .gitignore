@@ -1,0 +1,11 @@
+﻿# Build intermediates
+src/bin/
+src/obj/
+**/bin/Debug/
+**/bin/Release/
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db

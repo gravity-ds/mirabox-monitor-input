@@ -1,0 +1,21 @@
+{
+  "Description": "Переключение входа монитора (USB-C, DisplayPort, HDMI) по DDC/CI с кнопок StreamDock. Windows и macOS",
+  "Name": "Monitor Input",
+  "Category": "Monitor Input",
+  "com.monitor.input.usbc": {
+    "Name": "Monitor → USB-C",
+    "Tooltip": "Переключить выбранный монитор на вход USB-C / Type-C"
+  },
+  "com.monitor.input.dp": {
+    "Name": "Monitor → DisplayPort",
+    "Tooltip": "Переключить выбранный монитор на вход DisplayPort"
+  },
+  "com.monitor.input.hdmi1": {
+    "Name": "Monitor → HDMI 1",
+    "Tooltip": "Переключить выбранный монитор на вход HDMI 1"
+  },
+  "com.monitor.input.hdmi2": {
+    "Name": "Monitor → HDMI 2",
+    "Tooltip": "Переключить выбранный монитор на вход HDMI 2"
+  }
+}

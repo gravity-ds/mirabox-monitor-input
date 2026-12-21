@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor Input</title>
+    <style>
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            color: #eee;
+            background: #1f1f1f;
+            padding: 12px;
+            margin: 0;
+            font-size: 13px;
+        }
+        h3 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            color: #38bdf8;
+        }
+        .sub {
+            opacity: .6;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            margin: 11px 0 4px;
+            opacity: .85;
+            font-weight: 500;
+        }
+        select, input[type="text"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px 8px;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            background: #2a2a2a;
+            color: #eee;
+            font-size: 12px;
+        }
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #38bdf8;
+        }
+        .row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .row select {
+            flex: 1;
+        }
+        button {
+            padding: 6px 10px;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            background: #2a2a2a;
+            color: #e4e4e7;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        button:hover {
+            border-color: #525252;
+            background: #303030;
+        }
+        .designs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .design-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: #262626;
+            border: 1px solid #383838;
+            cursor: pointer;
+            user-select: none;
+        }
+        .design-card:hover {
+            border-color: #525252;
+            background: #2d2d2d;
+        }
+        .design-card.active {
+            border-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.14);
+        }
+        .design-card .d-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #f4f4f5;
+        }
+        .design-card.active .d-title {
+            color: #38bdf8;
+        }
+        .design-card .d-desc {
+            font-size: 10px;
+            color: #a1a1aa;
+        }
+        .preview {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: #202a36;
+            border: 1px solid #2f4258;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #bae6fd;
+        }
+        .preview.err {
+            background: #2c1b1b;
+            border-color: #5b2a2a;
+            color: #fca5a5;
+        }
+        .status {
+            margin-top: 8px;
+            font-size: 11px;
+            line-height: 1.45;
+            color: #a1a1aa;
+            white-space: pre-line;
+        }
+        .status.err {
+            color: #fca5a5;
+        }
+        .hint {
+            opacity: .55;
+            font-size: 11px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>Monitor Input</h3>
+    <div class="sub">Переключение входа монитора по DDC/CI (VCP 0x60)</div>
+
+    <label>Монитор</label>
+    <div class="row">
+        <select id="monitor">
+            <option value="">Авто (первый DDC/CI монитор)</option>
+        </select>
+        <button id="refresh" title="Обновить список мониторов">⟳</button>
+    </div>
+
+    <label>Вход</label>
+    <select id="input">
+        <option value="usbc">USB-C / Type-C</option>
+        <option value="dp">DisplayPort</option>
+        <option value="hdmi1">HDMI 1</option>
+        <option value="hdmi2">HDMI 2</option>
+    </select>
+
+    <label>Коды входа (VCP 0x60)</label>
+    <select id="scheme">
+        <option value="auto">Авто (по текущему входу монитора)</option>
+        <option value="standard">Стандарт MCCS: USB-C 16, DP 15, HDMI1 17, HDMI2 18</option>
+        <option value="mstar">TCL / MStar: USB-C 8, DP 7, HDMI1 5, HDMI2 6</option>
+        <option value="custom">Своё значение</option>
+    </select>
+
+    <div id="customRow" class="hidden">
+        <label>Значение VCP 0x60 (0–255, можно 0x08)</label>
+        <input id="customValue" type="text" placeholder="Например: 8 или 0x08" autocomplete="off">
+    </div>
+
+    <div id="preview" class="preview"></div>
+
+    <label>Дизайн кнопки</label>
+    <div id="designGrid" class="designs">
+        <div class="design-card active" data-design="neon"><span class="d-title">Neon Pulse</span><span class="d-desc">Неон + плашка</span></div>
+        <div class="design-card" data-design="minimal"><span class="d-title">Minimal</span><span class="d-desc">Крупный вход</span></div>
+        <div class="design-card" data-design="terminal"><span class="d-title">Terminal</span><span class="d-desc">> set 60 0x08</span></div>
+        <div class="design-card" data-design="glass"><span class="d-title">Glass Aura</span><span class="d-desc">Свечение</span></div>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="hint">
+        • Нажатие на кнопку отправляет выбранный вход на монитор.<br>
+        • TCL 34C2A читает текущий вход как 0x07 на DisplayPort, а реальные коды портов — 0x05–0x08; «Авто» определяет это по несовпадению с capability-строкой.<br>
+        • Если монитор сейчас на другом входе и DDC/CI не читается, выберите схему «TCL / MStar» вручную.<br>
+        • Windows: встроенный dxva2-хелпер. macOS: Apple Silicon (macOS 15+, m1ddc) или Intel (macOS 14+, ddcctl).
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+
+</html>

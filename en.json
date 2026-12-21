@@ -1,0 +1,21 @@
+{
+  "Description": "Switch a DDC/CI monitor input (USB-C, DisplayPort, HDMI) from StreamDock keys. Windows and macOS",
+  "Name": "Monitor Input",
+  "Category": "Monitor Input",
+  "com.monitor.input.usbc": {
+    "Name": "Monitor → USB-C",
+    "Tooltip": "Switch the selected monitor to USB-C / Type-C input"
+  },
+  "com.monitor.input.dp": {
+    "Name": "Monitor → DisplayPort",
+    "Tooltip": "Switch the selected monitor to DisplayPort input"
+  },
+  "com.monitor.input.hdmi1": {
+    "Name": "Monitor → HDMI 1",
+    "Tooltip": "Switch the selected monitor to HDMI 1 input"
+  },
+  "com.monitor.input.hdmi2": {
+    "Name": "Monitor → HDMI 2",
+    "Tooltip": "Switch the selected monitor to HDMI 2 input"
+  }
+}

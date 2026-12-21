@@ -1,0 +1,102 @@
+{
+  "Actions": [
+    {
+      "UUID": "com.monitor.input.usbc",
+      "Icon": "images/icon-usbc",
+      "Name": "Monitor → USB-C",
+      "Tooltip": "Переключить выбранный монитор на вход USB-C / Type-C",
+      "Controllers": ["Keypad", "Knob", "Information"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "Settings": { "input": "usbc", "scheme": "auto", "design": "neon", "monitorId": "", "customValue": "" },
+      "States": [
+        {
+          "FontSize": "12",
+          "FontStyle": "Bold",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false,
+          "Image": "images/icon-usbc"
+        }
+      ],
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.monitor.input.dp",
+      "Icon": "images/icon-dp",
+      "Name": "Monitor → DisplayPort",
+      "Tooltip": "Переключить выбранный монитор на вход DisplayPort",
+      "Controllers": ["Keypad", "Knob", "Information"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "Settings": { "input": "dp", "scheme": "auto", "design": "neon", "monitorId": "", "customValue": "" },
+      "States": [
+        {
+          "FontSize": "12",
+          "FontStyle": "Bold",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false,
+          "Image": "images/icon-dp"
+        }
+      ],
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.monitor.input.hdmi1",
+      "Icon": "images/icon-hdmi1",
+      "Name": "Monitor → HDMI 1",
+      "Tooltip": "Переключить выбранный монитор на вход HDMI 1",
+      "Controllers": ["Keypad", "Knob", "Information"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "Settings": { "input": "hdmi1", "scheme": "auto", "design": "neon", "monitorId": "", "customValue": "" },
+      "States": [
+        {
+          "FontSize": "12",
+          "FontStyle": "Bold",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false,
+          "Image": "images/icon-hdmi1"
+        }
+      ],
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.monitor.input.hdmi2",
+      "Icon": "images/icon-hdmi2",
+      "Name": "Monitor → HDMI 2",
+      "Tooltip": "Переключить выбранный монитор на вход HDMI 2",
+      "Controllers": ["Keypad", "Knob", "Information"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "Settings": { "input": "hdmi2", "scheme": "auto", "design": "neon", "monitorId": "", "customValue": "" },
+      "States": [
+        {
+          "FontSize": "12",
+          "FontStyle": "Bold",
+          "TitleAlignment": "bottom",
+          "ShowTitle": false,
+          "Image": "images/icon-hdmi2"
+        }
+      ],
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "Loom",
+  "Name": "Monitor Input",
+  "Icon": "images/plugin",
+  "CategoryIcon": "images/category",
+  "Category": "Monitor Input",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "CodePathMac": "plugin/index.js",
+  "Description": "Переключение входа монитора (USB-C, DisplayPort, HDMI) по DDC/CI с кнопок StreamDock. Windows и macOS",
+  "Version": "1.0.0",
+  "URL": "https://github.com/anomalyco/opencode",
+  "OS": [
+    { "Platform": "mac", "MinimumVersion": "11.0" },
+    { "Platform": "windows", "MinimumVersion": "10" }
+  ],
+  "Software": { "MinimumVersion": "3.10.188.226" },
+  "Nodejs": { "Version": "20" }
+}
